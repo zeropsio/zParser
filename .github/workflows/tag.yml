@@ -22,7 +22,7 @@ jobs:
             runTests: true
 
           - name: darwin amd64
-            os: macos-latest
+            os: macos-15-intel
             buildCmd: make buildMacAmd64
             file: zparser-darwin-amd64
             compress: false
@@ -31,7 +31,7 @@ jobs:
             runTests: true
 
           - name: darwin arm64
-            os: macos-latest
+            os: macos-15
             buildCmd: make buildMacArm64
             file: zparser-darwin-arm64
             compress: false
