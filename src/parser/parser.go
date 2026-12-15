@@ -257,7 +257,7 @@ func (p *Parser) writeRune(r rune) error {
 		return nil
 	}
 	if p.currentItem.IsFunction() {
-		p.currentItem.parameters[p.currentItem.currParam].value += string(r)
+		p.currentItem.currentParameter().value += string(r)
 	} else {
 		p.currentItem.name += string(r)
 	}
@@ -333,8 +333,9 @@ func (p *Parser) processCurrentItem() error {
 	if p.currentItem.parent != nil {
 		p.currentItem = p.currentItem.parent
 		if p.currentItem.IsFunction() {
-			p.currentItem.parameters[p.currentItem.currParam].value += out
-			p.currentItem.parameters[p.currentItem.currParam].isVariable = false
+			param := p.currentItem.currentParameter()
+			param.value += out
+			param.isVariable = false
 		} else {
 			p.currentItem.name += out
 		}
