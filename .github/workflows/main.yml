@@ -22,13 +22,13 @@ jobs:
             runTests: true
 
           - name: darwin amd64
-            os: macos-latest
+            os: macos-15-intel
             osEnv: GOOS=darwin GOARCH=amd64
             runLint: true
             runTests: true
 
           - name: darwin arm64
-            os: macos-latest
+            os: macos-15
             osEnv: GOOS=darwin GOARCH=arm64
             runLint: false
             runTests: false
