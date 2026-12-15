@@ -179,24 +179,29 @@ func (i *parserItem) GetModifiers() []string {
 	return modifiers
 }
 
-// adds rune to current parameter
-func (i *parserItem) addToParameter(r rune) {
-	// initializes parameter
-	if len(i.parameters) < i.currParam+1 {
+// currentParameter returns the parameter that is being parsed and creates it if nothing was written to it yet.
+func (i *parserItem) currentParameter() *itemParam {
+	for len(i.parameters) <= i.currParam {
 		i.parameters = append(i.parameters, itemParam{
 			value:      "",
 			isVariable: true,
 		})
 	}
+	return &i.parameters[i.currParam]
+}
+
+// adds rune to current parameter
+func (i *parserItem) addToParameter(r rune) {
+	param := i.currentParameter()
 
 	// eat spaces at the beginning of the parameter
-	if len(i.parameters[i.currParam].value) == 0 && r == ' ' {
+	if len(param.value) == 0 && r == ' ' {
 		return
 	}
 	if r != ' ' {
-		i.parameters[i.currParam].isVariable = true
+		param.isVariable = true
 	}
-	i.parameters[i.currParam].value += string(r)
+	param.value += string(r)
 }
 
 // adds rune to current modifier

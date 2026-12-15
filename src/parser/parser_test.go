@@ -262,6 +262,31 @@ func TestImportParser_Parse(t *testing.T) {
 			want:   wantStaticString(`my completely custom string|my completely custom string`),
 		},
 		{
+			name:   "parameters without a space after the comma",
+			fields: getFields(1024, 2, MultilinePreserved, `<@setVar(<name>,<value>)>|<@getVar(name)>`),
+			want:   wantStaticString("value|value"),
+		},
+		{
+			name:   "more than two parameters without a space after the comma",
+			fields: getFields(1024, 1, MultilinePreserved, `<@pickRandom(<same>,<same>,<same>)>`),
+			want:   wantStaticString("same"),
+		},
+		{
+			name:   "nested function without a space after the comma",
+			fields: getFields(1024, 2, MultilinePreserved, `<@setVar(<name>,<@setVar(<other>,<value>)>)>`),
+			want:   wantStaticString("value"),
+		},
+		{
+			name:        "escaped character right after the comma",
+			fields:      getFields(1024, 1, MultilinePreserved, `<@setVar(<name>,\value)>`),
+			wantMetaErr: true,
+		},
+		{
+			name:        "empty parameter between two commas",
+			fields:      getFields(1024, 1, MultilinePreserved, `<@setVar(<name>,,<value>)>`),
+			wantMetaErr: true,
+		},
+		{
 			name:   "generate JWT",
 			fields: getFields(1024, 1, MultilinePreserved, `<@generateJWT(<jwtTokenSecretKey>, <{"role":"test","exp":1799535600}>)>`),
 			want: func(s string) error {
