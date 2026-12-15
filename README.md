@@ -201,7 +201,7 @@ Double escaping example
 ### As a package
 
 ```shell
-go get git.vsh-labs.cz/zerops/zparser
+go get github.com/zeropsio/zParser/v2
 ```
 
 ```go
